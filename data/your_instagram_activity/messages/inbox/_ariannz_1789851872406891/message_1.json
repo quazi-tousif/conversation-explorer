@@ -1,0 +1,30 @@
+{
+  "participants": [
+    {
+      "name": "_ariann.z"
+    },
+    {
+      "name": "Quazi Tousif Ishraq"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "_ariann.z",
+      "timestamp_ms": 1758649157406,
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Quazi Tousif Ishraq"
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "_ariann.z",
+  "is_still_participant": true,
+  "thread_path": "inbox/_ariannz_1789851872406891",
+  "magic_words": [
+    
+  ]
+}

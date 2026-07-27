@@ -1,0 +1,28 @@
+{
+  "account_history_account_privacy_history": [
+    {
+      "title": "Switched to private",
+      "string_list_data": [
+        {
+          "timestamp": 1782224847
+        }
+      ]
+    },
+    {
+      "title": "Switched to public",
+      "string_list_data": [
+        {
+          "timestamp": 1766342903
+        }
+      ]
+    },
+    {
+      "title": "Switched to private",
+      "string_list_data": [
+        {
+          "timestamp": 1766334588
+        }
+      ]
+    }
+  ]
+}

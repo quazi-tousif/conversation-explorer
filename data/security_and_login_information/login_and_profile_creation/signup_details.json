@@ -1,0 +1,42 @@
+{
+  "account_history_registration_info": [
+    {
+      "title": "",
+      "media_map_data": {
+        
+      },
+      "string_map_data": {
+        "Username": {
+          "href": "",
+          "value": "",
+          "timestamp": 0
+        },
+        "IP address": {
+          "href": "",
+          "value": "202.134.9.134",
+          "timestamp": 0
+        },
+        "Time": {
+          "href": "",
+          "value": "",
+          "timestamp": 1670991861
+        },
+        "Email address": {
+          "href": "",
+          "value": "quazitousif1502@gmail.com",
+          "timestamp": 0
+        },
+        "Phone number": {
+          "href": "",
+          "value": "",
+          "timestamp": 0
+        },
+        "Device": {
+          "href": "",
+          "value": "",
+          "timestamp": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "participants": [
+    {
+      "name": "MOHAMED NAWFAL"
+    },
+    {
+      "name": "Quazi Tousif Ishraq"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "MOHAMED NAWFAL",
+      "timestamp_ms": 1769069152353,
+      "content": "\u00f0\u009f\u0094\u00a5",
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Quazi Tousif Ishraq"
+        }
+      ],
+      "share": {
+        "link": "https://www.instagram.com/stories/__qazaii__/3815168859641741128"
+      },
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "MOHAMED NAWFAL",
+  "is_still_participant": true,
+  "thread_path": "inbox/mohamednawfal_17966439461151980",
+  "magic_words": [
+    
+  ]
+}

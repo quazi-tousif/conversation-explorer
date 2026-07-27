@@ -1,0 +1,30 @@
+{
+  "participants": [
+    {
+      "name": "Tasrin Sarah \u00f0\u009f\u0092\u00ab"
+    },
+    {
+      "name": "Quazi Tousif Ishraq"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Tasrin Sarah \u00f0\u009f\u0092\u00ab",
+      "timestamp_ms": 1756638853788,
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Quazi Tousif Ishraq"
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Tasrin Sarah \u00f0\u009f\u0092\u00ab",
+  "is_still_participant": true,
+  "thread_path": "inbox/tasrinsarah_17982310697900896",
+  "magic_words": [
+    
+  ]
+}

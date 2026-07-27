@@ -1,0 +1,30 @@
+{
+  "participants": [
+    {
+      "name": "Nusrat Jahan Teresa"
+    },
+    {
+      "name": "Quazi Tousif Ishraq"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Nusrat Jahan Teresa",
+      "timestamp_ms": 1758652697029,
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Quazi Tousif Ishraq"
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Nusrat Jahan Teresa",
+  "is_still_participant": true,
+  "thread_path": "inbox/nusratjahanteresa_18069332792187356",
+  "magic_words": [
+    
+  ]
+}

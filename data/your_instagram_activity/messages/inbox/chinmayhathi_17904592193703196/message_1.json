@@ -1,0 +1,65 @@
+{
+  "participants": [
+    {
+      "name": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab"
+    },
+    {
+      "name": "Quazi Tousif Ishraq"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab",
+      "timestamp_ms": 1769076619729,
+      "content": "Are bhai",
+      "reactions": [
+        {
+          "reaction": "\u00f0\u009f\u0098\u0082",
+          "actor": "Quazi Tousif Ishraq"
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab",
+      "timestamp_ms": 1769076616613,
+      "content": "\u00f0\u009f\u0092\u0094\u00f0\u009f\u0092\u0094\u00f0\u009f\u0092\u0094",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab",
+      "timestamp_ms": 1769076614085,
+      "content": "Liked a message",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Quazi Tousif Ishraq",
+      "timestamp_ms": 1769074215705,
+      "content": "My undergrad did",
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab"
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Quazi Tousif Ishraq",
+      "timestamp_ms": 1769074215056,
+      "content": "You sent an attachment.",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Chinmay Hathi \u00f0\u009f\u00a5\u00a4\u00f0\u009f\u0092\u00ab",
+  "is_still_participant": true,
+  "thread_path": "inbox/chinmayhathi_17904592193703196",
+  "magic_words": [
+    
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "timestamp": 1754265884,
+  "media": [
+    
+  ],
+  "label_values": [
+    {
+      "label": "Amount raised",
+      "value": "0"
+    },
+    {
+      "label": "Media",
+      "media": [
+        {
+          "uri": "media/posts/17862670107444436.webp",
+          "creation_timestamp": 1754265884,
+          "media_metadata": {
+            "photo_metadata": {
+              "exif_data": [
+                {
+                  "scene_capture_type": "standard",
+                  "device_id": "android-faaa4cdc72ecaa85",
+                  "scene_type": 1,
+                  "date_time_digitized": "2025:07:18 14:09:50",
+                  "date_time_original": "2025:07:18 14:09:50",
+                  "source_type": "4"
+                }
+              ]
+            },
+            "camera_metadata": {
+              "has_camera_metadata": false
+            }
+          },
+          "title": "Just crawled out of my cave to add this photo to my feed. Peace out\u00e2\u009c\u008c",
+          "cross_post_source": {
+            "source_app": "FB"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Draft",
+      "value": "False"
+    },
+    {
+      "label": "Marked as AI generated"
+    },
+    {
+      "label": "Paid partnership",
+      "value": "False"
+    },
+    {
+      "label": "Published",
+      "value": "True"
+    },
+    {
+      "label": "Expiry time",
+      "timestamp_value": 0
+    },
+    {
+      "label": "Metadata",
+      "dict": [
+        
+      ]
+    },
+    {
+      "label": "Visibility"
+    },
+    {
+      "label": "Hide like and view counts"
+    },
+    {
+      "label": "Who can reply to your post"
+    },
+    {
+      "label": "Subtype",
+      "vec": [
+        
+      ]
+    },
+    {
+      "label": "Latitude",
+      "value": "0"
+    },
+    {
+      "label": "Longitude",
+      "value": "0"
+    },
+    {
+      "label": "Creation time",
+      "timestamp_value": 0
+    },
+    {
+      "label": "File size in bytes",
+      "value": "0"
+    },
+    {
+      "label": "Original width",
+      "value": "1166"
+    },
+    {
+      "label": "Original height",
+      "value": "1753"
+    },
+    {
+      "label": "Is an advertisement",
+      "value": "False"
+    },
+    {
+      "label": "Reply approval required"
+    },
+    {
+      "label": "Update time",
+      "timestamp_value": 1780433710
+    },
+    {
+      "label": "Caption",
+      "value": "Just crawled out of my cave to add this photo to my feed. Peace out\u00e2\u009c\u008c"
+    },
+    {
+      "label": "Title",
+      "value": ""
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Media"
+    },
+    {
+      "label": "Publish mode",
+      "value": "default"
+    },
+    {
+      "label": "Is audio muted",
+      "value": "False"
+    },
+    {
+      "label": "Device name"
+    },
+    {
+      "label": "Marked as AI generated",
+      "value": "False"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Metadata"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Hashtags"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Place"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Reel metadata"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Repost"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Brand partner"
+    }
+  ],
+  "fbid": "17862670107444436"
+}

@@ -1,0 +1,38 @@
+{
+  "media": [
+    
+  ],
+  "label_values": [
+    {
+      "label": "Locations of interest",
+      "vec": [
+        {
+          "value": "Chittagong, Chittagong Division"
+        },
+        {
+          "value": "Rajshahi, Rajshahi Division"
+        },
+        {
+          "value": "Sylhet, Sylhet Division"
+        },
+        {
+          "value": "Dhaka, Dhaka Division"
+        },
+        {
+          "value": "Chittagong Division"
+        },
+        {
+          "value": "Dhaka Division"
+        },
+        {
+          "value": "Rajshahi Division"
+        }
+      ]
+    },
+    {
+      "label": "Usage explanation",
+      "value": "Locations of interest are used to personalise your experience on Instagram and show you more relevant ads. Learn more about how Instagram uses location in Privacy Centre."
+    }
+  ],
+  "fbid": "17841457026863479"
+}

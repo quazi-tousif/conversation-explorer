@@ -1,0 +1,150 @@
+[
+  {
+    "timestamp": 1783620933,
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Transfers from your wallet",
+        "value": "27021685920848475"
+      },
+      {
+        "label": "Units transferred",
+        "value": "1"
+      },
+      {
+        "label": "Type",
+        "value": "SELF_FREE_INFINITE_CONSUME"
+      },
+      {
+        "label": "Status",
+        "value": "RECEIVER_PROCESSED"
+      },
+      {
+        "label": "Creation time",
+        "timestamp_value": 1783620933
+      },
+      {
+        "label": "Your transfer ID",
+        "value": "27438452872505109"
+      },
+      {
+        "label": "Last updated time",
+        "timestamp_value": 1783620933
+      }
+    ],
+    "fbid": "27438452872505109"
+  },
+  {
+    "timestamp": 1783596585,
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Transfers from your wallet",
+        "value": "27021685920848475"
+      },
+      {
+        "label": "Units transferred",
+        "value": "1"
+      },
+      {
+        "label": "Type",
+        "value": "SELF_FREE_INFINITE_CONSUME"
+      },
+      {
+        "label": "Status",
+        "value": "RECEIVER_PROCESSED"
+      },
+      {
+        "label": "Creation time",
+        "timestamp_value": 1783596585
+      },
+      {
+        "label": "Your transfer ID",
+        "value": "27434801736203556"
+      },
+      {
+        "label": "Last updated time",
+        "timestamp_value": 1783596585
+      }
+    ],
+    "fbid": "27434801736203556"
+  },
+  {
+    "timestamp": 1783596415,
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Transfers from your wallet",
+        "value": "27021685920848475"
+      },
+      {
+        "label": "Units transferred",
+        "value": "1"
+      },
+      {
+        "label": "Type",
+        "value": "SELF_FREE_INFINITE_CONSUME"
+      },
+      {
+        "label": "Status",
+        "value": "RECEIVER_PROCESSED"
+      },
+      {
+        "label": "Creation time",
+        "timestamp_value": 1783596415
+      },
+      {
+        "label": "Your transfer ID",
+        "value": "27434778616205868"
+      },
+      {
+        "label": "Last updated time",
+        "timestamp_value": 1783596415
+      }
+    ],
+    "fbid": "27434778616205868"
+  },
+  {
+    "timestamp": 1780759976,
+    "media": [
+      
+    ],
+    "label_values": [
+      {
+        "label": "Transfers from your wallet",
+        "value": "27021685920848475"
+      },
+      {
+        "label": "Units transferred",
+        "value": "1"
+      },
+      {
+        "label": "Type",
+        "value": "SELF_FREE_INFINITE_CONSUME"
+      },
+      {
+        "label": "Status",
+        "value": "RECEIVER_PROCESSED"
+      },
+      {
+        "label": "Creation time",
+        "timestamp_value": 1780759976
+      },
+      {
+        "label": "Your transfer ID",
+        "value": "27021685970848470"
+      },
+      {
+        "label": "Last updated time",
+        "timestamp_value": 1780759976
+      }
+    ],
+    "fbid": "27021685970848470"
+  }
+]

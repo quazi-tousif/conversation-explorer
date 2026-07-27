@@ -1,0 +1,71 @@
+{
+  "media": [
+    
+  ],
+  "label_values": [
+    {
+      "label": "Contact syncing",
+      "value": "False"
+    },
+    {
+      "label": "First country code",
+      "value": "BD"
+    },
+    {
+      "label": "Last login",
+      "timestamp_value": 1785091104
+    },
+    {
+      "label": "Last logout",
+      "timestamp_value": 1773300494
+    },
+    {
+      "label": "First story time",
+      "timestamp_value": 1671026408
+    },
+    {
+      "label": "Has shared live video",
+      "value": "False"
+    },
+    {
+      "label": "Last time email address was changed",
+      "timestamp_value": 0
+    },
+    {
+      "label": "Email modification method"
+    },
+    {
+      "label": "Latest email address submitted during the email confirmation process",
+      "value": ""
+    },
+    {
+      "label": "Last story time",
+      "timestamp_value": 1783545337
+    },
+    {
+      "label": "Last time that you cleared the notification badge by clicking your profile (deprecated feature)",
+      "timestamp_value": 0
+    },
+    {
+      "label": "Last time you cleared the notification badge by clicking on the Facebook section of your profile (deprecated feature)",
+      "timestamp_value": 0
+    },
+    {
+      "label": "First Close Friends story time",
+      "timestamp_value": 0
+    },
+    {
+      "label": "Last time that an email was sent after you logged in",
+      "timestamp_value": 0
+    },
+    {
+      "label": "Do you have any archived Reels?",
+      "value": "True"
+    },
+    {
+      "label": "Last time we sent an SMS containing help for logging in",
+      "timestamp_value": 0
+    }
+  ],
+  "fbid": "17845350410900896"
+}

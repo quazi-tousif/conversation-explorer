@@ -1,0 +1,127 @@
+{
+  "media": [
+    
+  ],
+  "label_values": [
+    {
+      "label": "Removed categories",
+      "vec": [
+        
+      ]
+    },
+    {
+      "dict": [
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "$1481 | APCL - Ray Detergent Powder |  | https://www.othoba.com/ray-washing-powder-1000gm-bulk-detergent-powder-for-regular-laundry-loads-280534 | August 2025 | KFS | DGT71597"
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1756409837
+            }
+          ],
+          "title": ""
+        },
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "UVC Series Carousel V1"
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1756409818
+            }
+          ],
+          "title": ""
+        },
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "IG Existing post - \u00f0\u009f\u00a5\u0097\u00f0\u009f\u0087\u00ac\u00f0\u009f\u0087\u00b7 Mediterranean Lunch... - 12 Jul 2025"
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1756409808
+            }
+          ],
+          "title": ""
+        },
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "$333 | MLIL - Travello Luggage | ## | 789722677113920 | https://othoba.com/travello | August 2025 | SUF | DGT68506_Group_1shadow"
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1756409785
+            }
+          ],
+          "title": ""
+        },
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "Women Awareness"
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1756409766
+            }
+          ],
+          "title": ""
+        },
+        {
+          "dict": [
+            {
+              "label": "Event",
+              "value": "Hide an Ad"
+            },
+            {
+              "label": "Ad title",
+              "value": "Instagram post: As a young trans woman I never..."
+            },
+            {
+              "label": "Creation time",
+              "timestamp_value": 1745031264
+            }
+          ],
+          "title": ""
+        }
+      ],
+      "title": "Hidden ads"
+    },
+    {
+      "dict": [
+        
+      ],
+      "title": "Hidden advertisers"
+    }
+  ],
+  "fbid": "17845350398900896"
+}
