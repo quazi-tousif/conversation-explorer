@@ -1,6 +1,19 @@
+# Python virtual environment
 venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Database
 *.db
+
+# IDE settings
 .idea/
 .vscode/
+
+# Environment variables
+.env
+
+# Personal Instagram export
+data/
