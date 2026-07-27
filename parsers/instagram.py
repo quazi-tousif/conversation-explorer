@@ -22,7 +22,13 @@ class InstagramParser:
 
         conversation = Conversation(
             title=data["title"],
-            participants=participants
+            participants=participants,
+            thread_path=data.get("thread_path", ""),
+            is_still_participant=data.get(
+                "is_still_participant",
+                True
+            ),
+            magic_words=data.get("magic_words", [])
         )
 
         for item in reversed(data["messages"]):

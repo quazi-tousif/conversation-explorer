@@ -6,12 +6,16 @@ instagram = parser.load_export(
     "data/your_instagram_activity/messages/inbox"
 )
 
-print(f"Loaded {len(instagram.conversations)} conversations.")
-
 largest = max(
     instagram.conversations,
     key=lambda c: len(c.messages)
 )
 
-print(f"Largest conversation: {largest.title}")
-print(f"Messages: {len(largest.messages)}")
+print(f"Loaded {len(instagram.conversations)} conversations.\n")
+
+for conversation in instagram.conversations[:5]:
+    print("-" * 50)
+    print("Title:", conversation.title)
+    print("Thread:", conversation.thread_path)
+    print("Still participant:", conversation.is_still_participant)
+    print("Magic words:", conversation.magic_words)
