@@ -3,6 +3,8 @@ from models.media import Media
 from models.reaction import Reaction
 from models.message_type import MessageType
 
+from utils.message_classifier import MessageClassifier
+
 from utils.encoding import fix_text
 import json
 from datetime import datetime
@@ -14,7 +16,12 @@ from pathlib import Path
 
 from models.export import InstagramExport
 
+from utils.spotify_metadata import SpotifyMetadataFetcher
+
 class InstagramParser:
+    classifier = MessageClassifier()
+    spotify_fetcher = SpotifyMetadataFetcher()
+
     def detect_share_platform(self, url: str) -> str:
 
         url = url.lower()
@@ -73,6 +80,29 @@ class InstagramParser:
             if len(parts) >= 2:
                 share_object.creator = parts[0]
                 share_object.title = parts[1]
+
+        # Fetch additional metadata for Spotify shares
+        if (
+            share_object.platform == "Spotify"
+            and url
+        ):
+
+            metadata = self.spotify_fetcher.fetch(url)
+
+            if metadata:
+
+                share_object.title = (
+                    metadata.get("title")
+                    or metadata.get("name")
+                    or share_object.title
+                )
+
+                artists = metadata.get("artists", [])
+
+                if artists:
+                    share_object.creator = ", ".join(
+                        artists
+                    )
 
         return share_object
 
@@ -185,6 +215,10 @@ class InstagramParser:
                 share=share,
                 media=media,
                 reactions=reactions
+            )
+
+            message.message_category = (
+                self.classifier.classify(message)
             )
 
             conversation.add_message(message)

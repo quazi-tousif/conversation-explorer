@@ -1,4 +1,5 @@
 from models.export import InstagramExport
+from models.conversation import Conversation
 from models.message import Message
 from models.search_query import SearchQuery
 
@@ -7,13 +8,28 @@ class SearchEngine:
 
     def search(
         self,
-        instagram: InstagramExport,
+        source,
         query: SearchQuery
     ) -> list[Message]:
 
         results = []
 
-        for conversation in instagram.conversations:
+        if isinstance(source, Conversation):
+
+            conversations = [source]
+
+        elif isinstance(source, InstagramExport):
+
+            conversations = source.conversations
+
+        else:
+
+            raise TypeError(
+                "Search source must be a "
+                "Conversation or InstagramExport."
+            )
+
+        for conversation in conversations:
 
             for message in conversation.messages:
 
@@ -28,9 +44,10 @@ class SearchEngine:
 
         return results
 
+
     def matches(
         self,
-        conversation,
+        conversation: Conversation,
         message: Message,
         query: SearchQuery
     ) -> bool:
@@ -38,11 +55,28 @@ class SearchEngine:
         # Keyword
         if query.keyword:
 
-            if message.text is None:
+            keyword = query.keyword.lower()
+
+            text_match = (
+                message.text is not None
+                and keyword in message.text.lower()
+            )
+
+            share_match = False
+
+            if message.share:
+
+                title = message.share.title or ""
+                creator = message.share.creator or ""
+
+                share_match = (
+                    keyword in title.lower()
+                    or keyword in creator.lower()
+                )
+
+            if not text_match and not share_match:
                 return False
 
-            if query.keyword.lower() not in message.text.lower():
-                return False
 
         # Sender
         if query.sender:
@@ -50,11 +84,16 @@ class SearchEngine:
             if message.sender != query.sender:
                 return False
 
+
         # Message Type
         if query.message_type:
 
-            if message.message_type != query.message_type:
+            if (
+                message.message_type
+                != query.message_type
+            ):
                 return False
+
 
         # Platform
         if query.platform:
@@ -62,19 +101,30 @@ class SearchEngine:
             if message.share is None:
                 return False
 
-            if message.share.platform.lower() != query.platform.lower():
+            if (
+                message.share.platform.lower()
+                != query.platform.lower()
+            ):
                 return False
+
 
         # Start Date
         if query.start_date:
 
-            if message.timestamp < query.start_date:
+            if (
+                message.timestamp
+                < query.start_date
+            ):
                 return False
+
 
         # End Date
         if query.end_date:
 
-            if message.timestamp > query.end_date:
+            if (
+                message.timestamp
+                > query.end_date
+            ):
                 return False
 
 
@@ -87,6 +137,7 @@ class SearchEngine:
             ):
                 return False
 
+
         # Participant
         if query.participant:
 
@@ -98,22 +149,32 @@ class SearchEngine:
                     query.participant.lower()
                     in participant.lower()
                 ):
+
                     found = True
                     break
 
             if not found:
                 return False
 
+
         # Has Media
         if query.has_media is not None:
 
-            if bool(message.media) != query.has_media:
+            if (
+                bool(message.media)
+                != query.has_media
+            ):
                 return False
+
 
         # Has Reactions
         if query.has_reactions is not None:
 
-            if bool(message.reactions) != query.has_reactions:
+            if (
+                bool(message.reactions)
+                != query.has_reactions
+            ):
                 return False
+
 
         return True
