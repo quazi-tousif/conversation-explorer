@@ -81,7 +81,10 @@ class SearchEngine:
         # Sender
         if query.sender:
 
-            if message.sender != query.sender:
+            if (
+                query.sender.lower()
+                not in message.sender.lower()
+            ):
                 return False
 
 

@@ -734,17 +734,25 @@ def main():
 
         elif selected_search_type == "Search by Sender":
 
-            search_results.delete(
-                "1.0",
-                tk.END
-            )
+            sender = search_entry.get().strip()
 
-            search_results.insert(
-                tk.END,
-                "Sender search will be added next."
-            )
+            if not sender:
 
-            return
+                search_results.delete(
+                    "1.0",
+                    tk.END
+                )
+
+                search_results.insert(
+                    tk.END,
+                    "Please enter a sender name to search for."
+                )
+
+                return
+
+            query = SearchQuery(
+                sender=sender
+            )
 
         results = search_engine.search(
             conversation,
