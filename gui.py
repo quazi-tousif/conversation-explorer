@@ -287,12 +287,37 @@ def main():
         font=("Arial", 11)
     )
 
-    search_type.current(0)
-
     search_type.pack(
         side=tk.LEFT,
         padx=(0, 10)
     )
+
+    search_type.current(0)
+
+    shared_platform = ttk.Combobox(
+        search_frame,
+        values=[
+            "Spotify",
+            "YouTube",
+            "Instagram Reel",
+            "Instagram Post",
+            "Instagram Story",
+            "GIF",
+            "GitHub",
+            "Reddit",
+            "Unknown"
+        ],
+        state="readonly",
+        width=18,
+        font=("Arial", 11)
+    )
+
+    # shared_platform.pack(
+    #     side=tk.LEFT,
+    #     padx=(0, 10)
+    # )
+
+    shared_platform.current(0)
 
     search_entry = tk.Entry(
         search_frame,
@@ -720,17 +745,25 @@ def main():
 
         elif selected_search_type == "Search Shared Links":
 
-            search_results.delete(
-                "1.0",
-                tk.END
-            )
+            platform = shared_platform.get()
 
-            search_results.insert(
-                tk.END,
-                "Shared link search will be added next."
-            )
+            if not platform:
 
-            return
+                search_results.delete(
+                    "1.0",
+                    tk.END
+                )
+
+                search_results.insert(
+                    tk.END,
+                    "Please select a platform to search."
+                )
+
+                return
+
+            query = SearchQuery(
+                platform=platform
+            )
 
         elif selected_search_type == "Search by Sender":
 
@@ -765,6 +798,20 @@ def main():
     # Bindings
     # --------------------------------------------------
 
+    def update_search_controls(event=None):
+
+        if search_type.get() == "Search Shared Links":
+
+            shared_platform.pack(
+                side=tk.LEFT,
+                padx=(0, 10),
+                before=search_entry
+            )
+
+        else:
+
+            shared_platform.pack_forget()
+
     select_button.config(
         command=load_export
     )
@@ -776,6 +823,11 @@ def main():
 
     search_button.config(
         command=perform_search
+    )
+
+    search_type.bind(
+        "<<ComboboxSelected>>",
+        update_search_controls
     )
 
     root.mainloop()
