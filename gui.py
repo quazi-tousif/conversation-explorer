@@ -341,15 +341,136 @@ def main():
         side=tk.LEFT
     )
 
+    search_results_frame = tk.Frame(
+        right_frame
+    )
+
+    search_results_frame.pack(
+        fill=tk.BOTH,
+        expand=True
+    )
+
     search_results = tk.Text(
-        right_frame,
+        search_results_frame,
         font=("Arial", 10),
         wrap=tk.WORD
     )
 
     search_results.pack(
+        side=tk.LEFT,
         fill=tk.BOTH,
         expand=True
+    )
+
+    search_results_scrollbar = tk.Scrollbar(
+        search_results_frame,
+        orient=tk.VERTICAL,
+        command=search_results.yview
+    )
+
+    search_results_scrollbar.pack(
+        side=tk.RIGHT,
+        fill=tk.Y
+    )
+
+    search_results.config(
+        yscrollcommand=search_results_scrollbar.set
+    )
+
+    # --------------------------------------------------
+    # Message Viewer
+    # --------------------------------------------------
+
+    viewer_frame = tk.LabelFrame(
+        right_frame,
+        text="Conversation Messages",
+        font=("Arial", 13, "bold"),
+        padx=10,
+        pady=10
+    )
+
+    viewer_frame.pack(
+        fill=tk.BOTH,
+        expand=True,
+        pady=(15, 0)
+    )
+
+    message_viewer = tk.Text(
+        viewer_frame,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        state=tk.DISABLED
+    )
+
+    message_viewer.pack(
+        side=tk.LEFT,
+        fill=tk.BOTH,
+        expand=True
+    )
+
+    message_viewer_scrollbar = tk.Scrollbar(
+        viewer_frame,
+        orient=tk.VERTICAL,
+        command=message_viewer.yview
+    )
+
+    message_viewer_scrollbar.pack(
+        side=tk.RIGHT,
+        fill=tk.Y
+    )
+
+    message_viewer.config(
+        yscrollcommand=message_viewer_scrollbar.set
+    )
+
+    # Message formatting
+    message_viewer.tag_configure(
+        "left_sender",
+        justify="left",
+        font=("Arial", 9, "bold"),
+        spacing1=8
+    )
+
+    message_viewer.tag_configure(
+        "left_message",
+        justify="left",
+        lmargin1=20,
+        lmargin2=20,
+        rmargin=300,
+        spacing1=6,
+        spacing3=4,
+        background="#F0F0F0"
+    )
+
+
+    message_viewer.tag_configure(
+        "right_sender",
+        justify="right",
+        font=("Arial", 9, "bold"),
+        spacing1=8
+    )
+
+    message_viewer.tag_configure(
+        "right_message",
+        justify="right",
+        lmargin1=300,
+        lmargin2=20,
+        rmargin=20,
+        spacing1=6,
+        spacing3=4,
+        background="#DDEBFF"
+    )
+
+    message_viewer.tag_configure(
+        "left_timestamp",
+        justify="left",
+        font=("Arial", 8)
+    )
+
+    message_viewer.tag_configure(
+        "right_timestamp",
+        justify="right",
+        font=("Arial", 8)
     )
 
     # --------------------------------------------------
@@ -422,6 +543,19 @@ def main():
             tk.END
         )
 
+        message_viewer.config(
+            state=tk.NORMAL
+        )
+
+        message_viewer.delete(
+            "1.0",
+            tk.END
+        )
+
+        message_viewer.config(
+            state=tk.DISABLED
+        )
+
     # --------------------------------------------------
     # Conversation selection
     # --------------------------------------------------
@@ -441,6 +575,8 @@ def main():
         conversation = (
             instagram.conversations[index]
         )
+
+        display_messages(conversation)
 
         sessions = analyzer.detect_sessions(
             conversation
@@ -556,6 +692,127 @@ def main():
         search_results.delete(
             "1.0",
             tk.END
+        )
+
+    # --------------------------------------------------
+    # Display conversation messages
+    # --------------------------------------------------
+
+    def display_messages(conversation):
+
+        message_viewer.config(
+            state=tk.NORMAL
+        )
+
+        message_viewer.delete(
+            "1.0",
+            tk.END
+        )
+
+        first_participant = (
+            conversation.participants[0]
+            if conversation.participants
+            else None
+        )
+
+        for message in conversation.messages:
+
+            is_left = (
+                message.sender
+                == first_participant
+            )
+
+            if is_left:
+
+                sender_tag = "left_sender"
+                message_tag = "left_message"
+
+            else:
+
+                sender_tag = "right_sender"
+                message_tag = "right_message"
+
+            message_viewer.insert(
+                tk.END,
+                f"{message.sender}\n",
+                sender_tag
+            )
+
+            if message.text:
+
+                message_viewer.insert(
+                    tk.END,
+                    f"{message.text}\n",
+                    message_tag
+                )
+
+            elif message.share:
+
+                message_viewer.insert(
+                    tk.END,
+                    f"[{message.share.platform}]\n",
+                    message_tag
+                )
+
+                if message.share.title:
+
+                    message_viewer.insert(
+                        tk.END,
+                        f"Title: {message.share.title}\n",
+                        message_tag
+                    )
+
+                if message.share.creator:
+
+                    message_viewer.insert(
+                        tk.END,
+                        f"Creator: {message.share.creator}\n",
+                        message_tag
+                    )
+
+                if message.share.url:
+
+                    message_viewer.insert(
+                        tk.END,
+                        f"URL: {message.share.url}\n",
+                        message_tag
+                    )
+
+            elif message.media:
+
+                message_viewer.insert(
+                    tk.END,
+                    f"[{message.message_type.value}]\n",
+                    message_tag
+                )
+
+            # Display reactions belonging to this message
+
+            for reaction in message.reactions:
+
+                message_viewer.insert(
+                    tk.END,
+                    f"{reaction.emoji} "
+                    f"{reaction.actor} reacted\n",
+                    message_tag
+                )
+
+            if is_left:
+
+                timestamp_tag = "left_timestamp"
+
+            else:
+
+                timestamp_tag = "right_timestamp"
+
+            message_viewer.insert(
+                tk.END,
+                f"{message.timestamp}\n\n",
+                timestamp_tag
+            )
+
+        message_viewer.config(
+            state=tk.DISABLED
         )
 
     # --------------------------------------------------
