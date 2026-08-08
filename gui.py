@@ -1,3 +1,4 @@
+import os
 import tkinter as tk
 from tkinter import filedialog
 from tkinter import ttk
@@ -5,6 +6,7 @@ from tkinter import ttk
 from parsers.instagram import InstagramParser
 from analytics.session import SessionAnalyzer
 from analytics.statistics import StatisticsEngine
+from analytics.insights import InsightsEngine
 from models.search_query import SearchQuery
 from search.engine import SearchEngine
 
@@ -14,11 +16,18 @@ def main():
     parser = InstagramParser()
     analyzer = SessionAnalyzer()
     statistics_engine = StatisticsEngine()
+    insights_engine = InsightsEngine()
     search_engine = SearchEngine()
 
     root = tk.Tk()
 
-    root.title("Conversation Explorer")
+    root.title("Conversation Bubble")
+    icon_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "conversation_bubble.ico"
+    )
+
+    root.iconbitmap(icon_path)
     root.geometry("1100x700")
 
     # --------------------------------------------------
@@ -27,7 +36,7 @@ def main():
 
     title = tk.Label(
         root,
-        text="Conversation Explorer",
+        text="Conversation Bubble",
         font=("Arial", 24, "bold")
     )
 
@@ -234,16 +243,208 @@ def main():
         pady=(0, 15)
     )
 
-    statistics_label = tk.Label(
+    # --------------------------------------------------
+    # Overview card
+    # --------------------------------------------------
+
+    overview_frame = tk.LabelFrame(
         statistics_frame,
-        text="Select a conversation to view statistics.",
-        font=("Arial", 11),
-        justify="left",
-        anchor="w"
+        text="Overview",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
     )
 
-    statistics_label.pack(
-        anchor="w"
+    overview_frame.pack(
+        fill=tk.X,
+        pady=(0, 10)
+    )
+
+    overview_label = tk.Label(
+        overview_frame,
+        justify="left",
+        anchor="w",
+        font=("Arial", 10)
+    )
+
+    overview_label.pack(
+        anchor="w",
+        fill=tk.X
+    )
+
+    # --------------------------------------------------
+    # Participation card
+    # --------------------------------------------------
+
+    participation_frame = tk.LabelFrame(
+        statistics_frame,
+        text="Participation",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
+    )
+
+    participation_frame.pack(
+        fill=tk.X,
+        pady=(0, 10)
+    )
+
+    participation_label = tk.Text(
+        participation_frame,
+        height=12,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        borderwidth=0,
+        highlightthickness=0,
+        bg=participation_frame.cget("bg")
+    )
+
+    participation_label.pack(
+        fill=tk.X
+    )
+
+    participation_label.tag_configure(
+        "participant_name",
+        font=("Arial", 11, "bold")
+    )
+
+
+    # --------------------------------------------------
+    # Session activity card
+    # --------------------------------------------------
+
+    session_frame = tk.LabelFrame(
+        statistics_frame,
+        text="Session Activity",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
+    )
+
+    session_frame.pack(
+        fill=tk.X,
+        pady=(0, 10)
+    )
+
+    session_label = tk.Text(
+        session_frame,
+        height=12,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        borderwidth=0,
+        highlightthickness=0,
+        bg=session_frame.cget("bg")
+    )
+
+    session_label.pack(
+        fill=tk.X
+    )
+
+    session_label.tag_configure(
+        "session_heading",
+        font=("Arial", 10, "bold")
+    )
+
+    # --------------------------------------------------
+    # Content card
+    # --------------------------------------------------
+
+    content_frame = tk.LabelFrame(
+        statistics_frame,
+        text="Content",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
+    )
+
+    content_frame.pack(
+        fill=tk.X,
+        pady=(0, 10)
+    )
+
+    content_label = tk.Text(
+        content_frame,
+        height=8,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        borderwidth=0,
+        highlightthickness=0,
+        bg=content_frame.cget("bg")
+    )
+
+    content_label.pack(
+        fill=tk.X
+    )
+
+    content_label.tag_configure(
+        "content_heading",
+        font=("Arial", 10, "bold")
+    )
+
+    # --------------------------------------------------
+    # Reactions card
+    # --------------------------------------------------
+
+    reaction_frame = tk.LabelFrame(
+        statistics_frame,
+        text="Reactions",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
+    )
+
+    reaction_frame.pack(
+        fill=tk.X,
+        pady=(0, 10)
+    )
+
+    reaction_label = tk.Text(
+        reaction_frame,
+        height=6,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        borderwidth=0,
+        highlightthickness=0,
+        bg=reaction_frame.cget("bg")
+    )
+
+    reaction_label.pack(
+        fill=tk.X
+    )
+
+    reaction_label.tag_configure(
+        "reaction_heading",
+        font=("Arial", 10, "bold")
+    )
+
+    # --------------------------------------------------
+    # Insights card
+    # --------------------------------------------------
+
+    insight_frame = tk.LabelFrame(
+        statistics_frame,
+        text="Insights",
+        font=("Arial", 12, "bold"),
+        padx=12,
+        pady=10
+    )
+
+    insight_frame.pack(
+        fill=tk.X
+    )
+
+    insight_label = tk.Text(
+        insight_frame,
+        height=8,
+        font=("Arial", 10),
+        wrap=tk.WORD,
+        borderwidth=0,
+        highlightthickness=0,
+        bg=insight_frame.cget("bg")
+    )
+
+    insight_label.pack(
+        fill=tk.X
     )
 
     # --------------------------------------------------
@@ -534,8 +735,83 @@ def main():
             text="No conversation selected"
         )
 
-        statistics_label.config(
+        overview_label.config(
             text="Select a conversation to view statistics."
+        )
+
+        #=============================================
+
+        participation_label.config(
+            state=tk.NORMAL
+        )
+
+        participation_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        participation_label.config(
+            state=tk.DISABLED
+        )
+
+        #=============================================
+
+        session_label.config(
+            state=tk.NORMAL
+        )
+
+        session_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        session_label.config(
+            state=tk.DISABLED
+        )
+
+        #=============================================
+
+        content_label.config(
+            state=tk.NORMAL
+        )
+
+        content_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        content_label.config(
+            state=tk.DISABLED
+        )
+
+        #=============================================
+
+        reaction_label.config(
+            state=tk.NORMAL
+        )
+
+        reaction_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        reaction_label.config(
+            state=tk.DISABLED
+        )
+
+        #=============================================
+
+        insight_label.config(
+            state=tk.NORMAL
+        )
+
+        insight_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        insight_label.config(
+            state=tk.DISABLED
         )
 
         search_results.delete(
@@ -598,6 +874,84 @@ def main():
             )
         )
 
+        message_percentages = (
+            statistics_engine.message_percentage_per_sender(
+                conversation
+            )
+        )
+
+        text_messages_per_sender = (
+            statistics_engine.text_messages_per_sender(
+                conversation
+            )
+        )
+
+        average_words_per_sender = (
+            statistics_engine.average_words_per_sender(
+                conversation
+            )
+        )
+
+        shares_per_sender = (
+            statistics_engine.shares_per_sender(
+                conversation
+            )
+        )
+
+        media_per_sender = (
+            statistics_engine.media_per_sender(
+                conversation
+            )
+        )
+
+        reactions_received_per_sender = (
+            statistics_engine.reactions_received_per_sender(
+                conversation
+            )
+        )
+
+        average_session_duration = (
+            analyzer.average_session_duration(
+                conversation
+            )
+        )
+
+        sessions_started = (
+            analyzer.session_starts_per_participant(
+                conversation
+            )
+        )
+
+        sessions_finished = (
+            analyzer.session_finishes_per_participant(
+                conversation
+            )
+        )
+
+        average_session_balance = (
+            analyzer.average_session_message_balance(
+                conversation
+            )
+        )
+
+        messages_per_minute = (
+            analyzer.average_messages_per_minute(
+                conversation
+            )
+        )
+
+        messages_per_hour = (
+            analyzer.average_messages_per_hour(
+                conversation
+            )
+        )
+
+        insights = (
+            insights_engine.generate_insights(
+                conversation
+            )
+        )
+
         duration = (
             statistics_engine.conversation_duration(
                 conversation
@@ -639,60 +993,291 @@ def main():
             text=conversation.title
         )
 
-        statistics_label.config(
-            text=(
-                f"Total Messages: {total_messages:,}\n"
-                f"Total Sessions: {len(sessions):,}\n"
-                f"Conversation Duration: {duration}\n"
-                f"Average Messages / Session: "
-                f"{average_messages:.2f}\n"
-                f"Average Messages / Day: "
-                f"{messages_per_day:.2f}\n"
-                f"Average Words / Message: "
-                f"{words_per_message:.2f}\n\n"
-
-                f"Messages by Sender:\n"
-                + "\n".join(
-                    f"  {sender}: {count:,}"
-                    for sender, count
-                    in messages_per_sender.items()
-                )
-
-                + "\n\nMessages by Type:\n"
-                + "\n".join(
-                    f"  {message_type}: {count:,}"
-                    for message_type, count
-                    in messages_by_type.items()
-                )
-
-                + "\n\nShared Platforms:\n"
-                + (
-                    "\n".join(
-                        f"  {platform}: {count:,}"
-                        for platform, count
-                        in shares_by_platform.items()
-                    )
-                    if shares_by_platform
-                    else "  None"
-                )
-
-                + "\n\nReactions:\n"
-                + (
-                    "\n".join(
-                        f"  {emoji}: {count:,}"
-                        for emoji, count
-                        in reactions_by_emoji.items()
-                    )
-                    if reactions_by_emoji
-                    else "  None"
-                )
-            )
+        overview_text = (
+            f"Total Messages: {total_messages:,}\n"
+            f"Total Sessions: {len(sessions):,}\n"
+            f"Conversation Duration: {duration}\n"
+            f"Average Messages / Day: {messages_per_day:.2f}\n"
+            f"Average Messages / Session: {average_messages:.2f}\n"
+            f"Average Session Duration: {average_session_duration}"
         )
+
+        overview_label.config(
+            text=overview_text
+        )
+
+
+        participation_label.config(
+            state=tk.NORMAL
+        )
+
+        participation_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        for sender in messages_per_sender:
+
+            participation_label.insert(
+                tk.END,
+                f"{sender}\n",
+                "participant_name"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Messages: "
+                f"{messages_per_sender.get(sender, 0):,} "
+                f"({message_percentages.get(sender, 0):.2f}%)\n"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Text Messages: "
+                f"{text_messages_per_sender.get(sender, 0):,}\n"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Average Words / Text Message: "
+                f"{average_words_per_sender.get(sender, 0):.2f}\n"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Shares: "
+                f"{shares_per_sender.get(sender, 0):,}\n"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Media: "
+                f"{media_per_sender.get(sender, 0):,}\n"
+            )
+
+            participation_label.insert(
+                tk.END,
+                f"  Reactions Received: "
+                f"{reactions_received_per_sender.get(sender, 0):,}\n\n"
+            )
+
+        participation_label.config(
+            state=tk.DISABLED
+        )
+
+        session_label.config(
+            state=tk.NORMAL
+        )
+
+        session_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        session_label.insert(
+            tk.END,
+            "Average Messages / Minute: "
+            f"{messages_per_minute:.2f}\n"
+        )
+
+        session_label.insert(
+            tk.END,
+            "Average Messages / Hour: "
+            f"{messages_per_hour:.2f}\n\n"
+        )
+
+        session_label.insert(
+            tk.END,
+            "Sessions Started\n",
+            "session_heading"
+        )
+
+        if sessions_started:
+
+            for sender, count in sessions_started.items():
+
+                session_label.insert(
+                    tk.END,
+                    f"  {sender}: {count:,}\n"
+                )
+
+        else:
+
+            session_label.insert(
+                tk.END,
+                "  None\n"
+            )
+
+        session_label.insert(
+            tk.END,
+            "\nSessions Finished\n",
+            "session_heading"
+        )
+
+        if sessions_finished:
+
+            for sender, count in sessions_finished.items():
+
+                session_label.insert(
+                    tk.END,
+                    f"  {sender}: {count:,}\n"
+                )
+
+        else:
+
+            session_label.insert(
+                tk.END,
+                "  None\n"
+            )
+
+        session_label.insert(
+            tk.END,
+            "\nAverage Session Message Balance\n",
+            "session_heading"
+        )
+
+        if average_session_balance:
+
+            for sender, percentage in average_session_balance.items():
+
+                session_label.insert(
+                    tk.END,
+                    f"  {sender}: {percentage:.2f}%\n"
+                )
+
+        else:
+
+            session_label.insert(
+                tk.END,
+                "  None\n"
+            )
+
+        session_label.config(
+            state=tk.DISABLED
+        )
+
+
+        content_label.config(
+            state=tk.NORMAL
+        )
+
+        content_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        content_label.insert(
+            tk.END,
+            "Messages by Type\n",
+            "content_heading"
+        )
+
+        for message_type, count in messages_by_type.items():
+
+            content_label.insert(
+                tk.END,
+                f"  {message_type}: {count:,}\n"
+            )
+
+        content_label.insert(
+            tk.END,
+            "\nShares by Platform\n",
+            "content_heading"
+        )
+
+        if shares_by_platform:
+
+            for platform, count in shares_by_platform.items():
+
+                content_label.insert(
+                    tk.END,
+                    f"  {platform}: {count:,}\n"
+                )
+
+        else:
+
+            content_label.insert(
+                tk.END,
+                "  None\n"
+            )
+
+        content_label.config(
+            state=tk.DISABLED
+        )
+
+        reaction_label.config(
+            state=tk.NORMAL
+        )
+
+        reaction_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        reaction_label.insert(
+            tk.END,
+            "Reaction Types\n",
+            "reaction_heading"
+        )
+
+        if reactions_by_emoji:
+
+            for emoji, count in reactions_by_emoji.items():
+
+                reaction_label.insert(
+                    tk.END,
+                    f"  {emoji}: {count:,}\n"
+                )
+
+        else:
+
+            reaction_label.insert(
+                tk.END,
+                "  None\n"
+            )
+
+        reaction_label.config(
+            state=tk.DISABLED
+        )
+
+        insight_label.config(
+            state=tk.NORMAL
+        )
+
+        insight_label.delete(
+            "1.0",
+            tk.END
+        )
+
+        if insights:
+
+            for insight in insights:
+
+                insight_label.insert(
+                    tk.END,
+                    f"• {insight}\n\n"
+                )
+
+        else:
+
+            insight_label.insert(
+                tk.END,
+                "No additional insights available.\n"
+            )
+
+        insight_label.config(
+            state=tk.DISABLED
+        )
+
+
+
 
         search_results.delete(
             "1.0",
             tk.END
         )
+
+
 
     # --------------------------------------------------
     # Display conversation messages

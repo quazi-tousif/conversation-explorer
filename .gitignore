@@ -17,3 +17,9 @@ __pycache__/
 
 # Personal Instagram export
 data/
+
+# PyInstaller build files
+
+build/
+dist/
+*.spec
